@@ -1,0 +1,3 @@
+# Build against the PyTorch installed by requirements.txt.
+# Use a matching CUDA toolkit or a compatible prebuilt wheel.
+flash-attn==2.8.3

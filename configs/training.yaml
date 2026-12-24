@@ -1,0 +1,151 @@
+hydra:
+  searchpath:
+    - pkg://verl.trainer.config
+  run:
+    dir: ${oc.env:LOCALIZATION_RUN_DIR}
+  job:
+    chdir: false
+defaults:
+  - ppo_trainer
+  - _self_
+
+data:
+  train_files: ${oc.env:LOCALIZATION_PROJECT_DIR}/data/prompts/train.parquet
+  val_files: ${oc.env:LOCALIZATION_PROJECT_DIR}/data/prompts/validation.parquet
+  train_batch_size: 8
+  gen_batch_size: 8
+  val_batch_size: 8
+  max_prompt_length: 24576
+  max_response_length: 8192
+  filter_overlong_prompts: false
+  truncation: error
+  seed: 42
+  dataloader_num_workers: 0
+  apply_chat_template_kwargs:
+    enable_thinking: false
+
+algorithm:
+  adv_estimator: grpo
+  norm_adv_by_std_in_grpo: false
+  use_kl_in_reward: false
+
+actor_rollout_ref:
+  model:
+    path: ${oc.env:LOCALIZATION_PROJECT_DIR}/models/Qwen3-1.7B
+    lora_rank: 16
+    lora_alpha: 32
+    target_modules: all-linear
+    enable_gradient_checkpointing: false
+    # No recomputation. Global activation offload stays disabled; only long
+    # packed training sequences use the project-local gate below.
+    enable_activation_offload: false
+    override_config:
+      localization_offload_threshold_tokens: 7168
+      localization_offload_min_tensor_bytes: 67108864
+      # Leave seven layers on GPU so pinned activations fit the 60 GiB host.
+      localization_offload_max_layers: 21
+    use_liger: true
+    external_lib: src.memory_optimization
+    use_remove_padding: true
+    # Chunk the vocabulary projection (512 tokens) in forward and backward.
+    # A full 32k x 151936 fp32 logits tensor alone exceeds 18 GiB.
+    use_fused_kernels: true
+    fused_kernel_options:
+      impl_backend: torch
+  actor:
+    strategy: fsdp2
+    optim:
+      lr: 1.0e-6
+      weight_decay: 0.0
+    ppo_mini_batch_size: 8
+    use_dynamic_bsz: false
+    ppo_micro_batch_size_per_gpu: 1
+    ppo_max_token_len_per_gpu: 32768
+    use_kl_loss: false
+    use_torch_compile: false
+    policy_loss:
+      loss_mode: gspo
+    loss_agg_mode: seq-mean-token-mean
+    clip_ratio_low: 0.0003
+    clip_ratio_high: 0.0004
+    checkpoint:
+      save_lora_only: true
+    fsdp_config:
+      model_dtype: bf16
+      # Offload inactive training weights/state at phase boundaries.
+      param_offload: true
+      optimizer_offload: true
+      # Only swap at phase boundaries; never offload each FSDP layer.
+      offload_policy: false
+      use_torch_compile: false
+  rollout:
+    name: vllm
+    mode: async
+    tensor_model_parallel_size: 1
+    n: 8
+    temperature: 0.7
+    top_p: 0.8
+    top_k: 20
+    gpu_memory_utilization: 0.40
+    enforce_eager: false
+    # LoRA uses vLLM level-1 sleep: weights -> CPU, KV cache released.
+    # CUDA Graph buffers/context remain resident to preserve fast wake-up.
+    free_cache_engine: true
+    enable_sleep_mode: true
+    cudagraph_capture_sizes: [1, 2, 4, 8, 16, 32, 64]
+    max_model_len: 32768
+    max_num_batched_tokens: 4096
+    max_num_seqs: 64
+    log_prob_use_dynamic_bsz: false
+    log_prob_micro_batch_size_per_gpu: 4
+    log_prob_max_token_len_per_gpu: 32768
+    val_kwargs:
+      n: 1
+      do_sample: false
+      temperature: 0.0
+      top_p: 1.0
+      top_k: -1
+    multi_turn:
+      enable: true
+      max_assistant_turns: 9
+      max_user_turns: 9
+      max_parallel_calls: 1
+      max_tool_response_length: 2500
+      function_tool_path: ${oc.env:LOCALIZATION_PROJECT_DIR}/src/tool_schemas.py
+      format: hermes
+    agent:
+      num_workers: 1
+      default_agent_loop: localization
+      agent_loop_config_path: ${oc.env:LOCALIZATION_PROJECT_DIR}/configs/agent_loop.yaml
+
+reward:
+  num_workers: 1
+trainer:
+  use_v1: true
+  v1:
+    trainer_mode: sync
+  nnodes: 1
+  n_gpus_per_node: 1
+  total_epochs: 1
+  total_training_steps: 4340
+  save_freq: 1
+  test_freq: 100
+  val_before_train: true
+  max_actor_ckpt_to_keep: 2
+  resume_mode: auto
+  default_local_dir: ${oc.env:LOCALIZATION_RUN_DIR}
+  checkpoint_callback_class: src.checkpoints.CheckpointCallback
+  project_name: code_localization
+  experiment_name: qwen3_1_7b_localization
+  logger: [console, file]
+  validation_data_dir: ${trainer.default_local_dir}/validation
+ray_kwargs:
+  ray_init:
+    num_cpus: 32
+    include_dashboard: false
+    object_store_memory: 1073741824
+transfer_queue:
+  backend:
+    SimpleStorage:
+      num_data_storage_units: 1
+      total_storage_size: 1024

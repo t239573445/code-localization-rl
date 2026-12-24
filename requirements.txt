@@ -1,0 +1,41 @@
+# Training on Linux with Python 3.10 and CUDA 13.0.
+verl @ https://github.com/volcengine/verl/archive/6093e007cc341973c9d9a6fb3867a85976c7c458.tar.gz
+# Install FlashAttention after PyTorch (see requirements-flash.txt).
+torch==2.13.0
+vllm==0.30.0
+ray[default]==2.58.0
+transformers==5.12.1
+accelerate==1.15.0
+peft==0.21.0
+liger-kernel==0.8.3
+tensordict==0.10.0
+torchdata==0.11.0
+transferqueue==0.1.10
+
+# Datasets, configuration and process management.
+datasets==5.0.1
+pyarrow==25.0.1
+numpy==2.2.6
+pandas==2.3.3
+huggingface-hub==1.32.0
+safetensors==0.8.0
+hydra-core==1.3.7
+omegaconf==2.3.1
+psutil==7.2.2
+requests==2.34.2
+
+# veRL runtime and extension build tools.
+codetiming==1.4.0
+dill==0.4.1
+pybind11==3.1.0
+pylatexenc==2.11
+wandb==0.31.3
+tensorboard==2.22.0
+math-verify==0.9.0
+latex2sympy2-extended==1.11.0
+packaging==25.0
+ninja==1.13.2
+setuptools==84.2.1
+wheel==0.48.0
+matplotlib>=3.7,<4
+cachetools>=5

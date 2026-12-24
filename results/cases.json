@@ -1,0 +1,551 @@
+{
+  "a7edce830df85e2e": {
+    "experiment": "gspo",
+    "issue": "Delta application fails when ignore_order=True for iterable items",
+    "repo": "swesmith/seperman__deepdiff.ed252022",
+    "gold_functions": [
+      "deepdiff/delta.py:Delta._do_ignore_order"
+    ],
+    "models": {
+      "0": {
+        "score": 0.0,
+        "inspections": 6,
+        "displayed_symbols": [
+          [
+            "deepdiff/diff.py:DeepDiff.__init__",
+            "tests/test_delta.py:TestDeltaOther.test_apply_delta_to_incompatible_object10_ignore_order",
+            "tests/test_ignore_order.py:TestDecodingErrorIgnoreOrder.test_diff_encodings",
+            "tests/test_ignore_order.py:TestIgnoreOrder.test_math_epsilon_when_ignore_order_in_dictionary",
+            "tests/test_ignore_order.py:TestIgnoreOrder.test_math_epsilon_when_ignore_order_in_list",
+            "tests/test_cache.py:TestCache.test_cache_does_not_affect_final_results"
+          ],
+          [
+            "deepdiff/delta.py:Delta._from_flat_rows",
+            "deepdiff/delta.py:DeltaError",
+            "deepdiff/delta.py:DeltaNumpyOperatorOverrideError",
+            "deepdiff/delta.py:Delta.to_flat_rows",
+            "deepdiff/delta.py:Delta.__repr__",
+            "deepdiff/delta.py:Delta._flatten_iterable_opcodes",
+            "deepdiff/delta.py:Delta._raise_or_log",
+            "deepdiff/delta.py:Delta.to_flat_dicts"
+          ],
+          [
+            "deepdiff/delta.py:Delta._from_flat_rows",
+            "deepdiff/delta.py:DeltaError",
+            "deepdiff/delta.py:DeltaNumpyOperatorOverrideError",
+            "deepdiff/delta.py:Delta.to_flat_rows",
+            "deepdiff/delta.py:Delta.__repr__",
+            "deepdiff/delta.py:Delta._flatten_iterable_opcodes",
+            "deepdiff/delta.py:Delta._raise_or_log",
+            "deepdiff/delta.py:Delta.to_flat_dicts"
+          ],
+          [
+            "deepdiff/delta.py:Delta._from_flat_rows",
+            "deepdiff/delta.py:DeltaError",
+            "deepdiff/delta.py:DeltaNumpyOperatorOverrideError",
+            "deepdiff/delta.py:Delta.to_flat_rows",
+            "deepdiff/delta.py:Delta.__repr__",
+            "deepdiff/delta.py:Delta._flatten_iterable_opcodes",
+            "deepdiff/delta.py:Delta._raise_or_log",
+            "deepdiff/delta.py:Delta.to_flat_dicts"
+          ],
+          [
+            "deepdiff/delta.py:Delta._from_flat_rows",
+            "deepdiff/delta.py:DeltaError",
+            "deepdiff/delta.py:DeltaNumpyOperatorOverrideError",
+            "deepdiff/delta.py:Delta.to_flat_rows",
+            "deepdiff/delta.py:Delta.__repr__",
+            "deepdiff/delta.py:Delta._flatten_iterable_opcodes",
+            "deepdiff/delta.py:Delta._raise_or_log",
+            "deepdiff/delta.py:Delta.to_flat_dicts"
+          ],
+          [
+            "deepdiff/delta.py:Delta._from_flat_rows",
+            "deepdiff/delta.py:DeltaError",
+            "deepdiff/delta.py:DeltaNumpyOperatorOverrideError",
+            "deepdiff/delta.py:Delta.to_flat_rows",
+            "deepdiff/delta.py:Delta.__repr__",
+            "deepdiff/delta.py:Delta._flatten_iterable_opcodes",
+            "deepdiff/delta.py:Delta._raise_or_log",
+            "deepdiff/delta.py:Delta.to_flat_dicts"
+          ]
+        ],
+        "requested_actions": [
+          {
+            "name": "search",
+            "arguments": {
+              "text": "ignore_order=True",
+              "directory": "."
+            }
+          },
+          {
+            "name": "search",
+            "arguments": {
+              "text": "Delta",
+              "directory": "."
+            }
+          },
+          {
+            "name": "search",
+            "arguments": {
+              "text": "Delta",
+              "directory": "."
+            }
+          },
+          {
+            "name": "search",
+            "arguments": {
+              "text": "Delta",
+              "directory": "."
+            }
+          },
+          {
+            "name": "search",
+            "arguments": {
+              "text": "Delta",
+              "directory": "."
+            }
+          },
+          {
+            "name": "search",
+            "arguments": {
+              "text": "Delta",
+              "directory": "."
+            }
+          }
+        ]
+      },
+      "4000": {
+        "score": 3.0,
+        "inspections": 1,
+        "displayed_symbols": [
+          [
+            "deepdiff/diff.py:DeepDiff._diff_iterable",
+            "deepdiff/diff.py:DeepDiff._diff_numpy_array",
+            "deepdiff/model.py:DeltaResult.__init__",
+            "deepdiff/serialization.py:SerializationMixin._to_delta_dict",
+            "deepdiff/diff.py:DeepDiff.__init__",
+            "deepdiff/delta.py:Delta._do_ignore_order",
+            "deepdiff/delta.py:Delta._do_ignore_order_get_old",
+            "deepdiff/model.py:DeltaResult._from_tree_results"
+          ],
+          []
+        ],
+        "requested_actions": [
+          {
+            "name": "search",
+            "arguments": {
+              "text": "ignore_order",
+              "directory": "."
+            }
+          },
+          {
+            "name": "submit",
+            "arguments": {
+              "locations": [
+                {
+                  "file": "deepdiff/delta.py",
+                  "class_name": "Delta",
+                  "function_name": "_do_ignore_order"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "273ec3b78e8948fc": {
+    "experiment": "gspo",
+    "issue": "Template parsing fails with AttributeError after removing core parser methods",
+    "repo": "swesmith/pallets__jinja.ada0a9a6",
+    "gold_functions": [
+      "src/jinja2/parser.py:Parser.parse"
+    ],
+    "models": {
+      "0": {
+        "score": 1.1666666269302368,
+        "inspections": 2,
+        "displayed_symbols": [
+          [],
+          [
+            "src/jinja2/ext.py:InternationalizationExtension._parse_block",
+            "src/jinja2/ext.py:ExprStmtExtension.parse",
+            "src/jinja2/parser.py:Parser.parse_expression",
+            "src/jinja2/ext.py:InternationalizationExtension.parse",
+            "src/jinja2/parser.py:Parser.parse_set",
+            "src/jinja2/parser.py:Parser.parse_import",
+            "src/jinja2/parser.py:Parser.parse_macro",
+            "src/jinja2/parser.py:Parser.parse_unary"
+          ],
+          []
+        ],
+        "requested_actions": [
+          {
+            "name": "search",
+            "arguments": {
+              "text": "parse_for",
+              "directory": "."
+            }
+          },
+          {
+            "name": "search",
+            "arguments": {
+              "text": "parse_block",
+              "directory": "."
+            }
+          },
+          {
+            "name": "search",
+            "arguments": {
+              "text": "parse_list",
+              "directory": "."
+            }
+          },
+          {
+            "name": "search",
+            "arguments": {
+              "text": "parse",
+              "directory": "."
+            }
+          },
+          {
+            "name": "search",
+            "arguments": {
+              "text": "parse_for",
+              "directory": "."
+            }
+          },
+          {
+            "name": "search",
+            "arguments": {
+              "text": "parse_block",
+              "directory": "."
+            }
+          },
+          {
+            "name": "search",
+            "arguments": {
+              "text": "parse_list",
+              "directory": "."
+            }
+          },
+          {
+            "name": "submit",
+            "arguments": {
+              "locations": [
+                {
+                  "file": "src/jinja2/ext.py",
+                  "class_name": "InternationalizationExtension",
+                  "function_name": "_parse_block"
+                },
+                {
+                  "file": "src/jinja2/ext.py",
+                  "class_name": "ExprStmtExtension",
+                  "function_name": "parse"
+                },
+                {
+                  "file": "src/jinja2/parser.py",
+                  "class_name": "Parser",
+                  "function_name": "parse_expression"
+                },
+                {
+                  "file": "src/jinja2/ext.py",
+                  "class_name": "InternationalizationExtension",
+                  "function_name": "parse"
+                },
+                {
+                  "file": "src/jinja2/parser.py",
+                  "class_name": "Parser",
+                  "function_name": "parse_set"
+                },
+                {
+                  "file": "src/jinja2/parser.py",
+                  "class_name": "Parser",
+                  "function_name": "parse_import"
+                },
+                {
+                  "file": "src/jinja2/parser.py",
+                  "class_name": "Parser",
+                  "function_name": "parse_macro"
+                },
+                {
+                  "file": "src/jinja2/parser.py",
+                  "class_name": "Parser",
+                  "function_name": "parse_unary"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "4000": {
+        "score": 3.0,
+        "inspections": 2,
+        "displayed_symbols": [
+          [],
+          [
+            "src/jinja2/ext.py:InternationalizationExtension._parse_block",
+            "src/jinja2/ext.py:ExprStmtExtension.parse",
+            "src/jinja2/parser.py:Parser.parse_expression",
+            "src/jinja2/ext.py:InternationalizationExtension.parse",
+            "src/jinja2/parser.py:Parser.parse_set",
+            "src/jinja2/parser.py:Parser.parse_import",
+            "src/jinja2/parser.py:Parser.parse_macro",
+            "src/jinja2/parser.py:Parser.parse_unary"
+          ],
+          []
+        ],
+        "requested_actions": [
+          {
+            "name": "search",
+            "arguments": {
+              "text": "parse_for",
+              "directory": "."
+            }
+          },
+          {
+            "name": "search",
+            "arguments": {
+              "text": "parse_block",
+              "directory": "."
+            }
+          },
+          {
+            "name": "search",
+            "arguments": {
+              "text": "parse_list",
+              "directory": "."
+            }
+          },
+          {
+            "name": "search",
+            "arguments": {
+              "text": "parse",
+              "directory": "."
+            }
+          },
+          {
+            "name": "search",
+            "arguments": {
+              "text": "parse_for",
+              "directory": "."
+            }
+          },
+          {
+            "name": "search",
+            "arguments": {
+              "text": "parse_block",
+              "directory": "."
+            }
+          },
+          {
+            "name": "search",
+            "arguments": {
+              "text": "parse_list",
+              "directory": "."
+            }
+          },
+          {
+            "name": "submit",
+            "arguments": {
+              "locations": [
+                {
+                  "file": "src/jinja2/parser.py",
+                  "class_name": "Parser",
+                  "function_name": "parse"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "10dbc91a38ca3714": {
+    "experiment": "gspo",
+    "issue": "Delta operations fail when applying iterable item removals",
+    "repo": "swesmith/seperman__deepdiff.ed252022",
+    "gold_functions": [
+      "deepdiff/delta.py:Delta._do_item_removed"
+    ],
+    "models": {
+      "0": {
+        "score": 0.0,
+        "inspections": 6,
+        "displayed_symbols": [
+          [
+            "deepdiff/delta.py:Delta._from_flat_rows",
+            "deepdiff/delta.py:DeltaError",
+            "deepdiff/delta.py:DeltaNumpyOperatorOverrideError",
+            "deepdiff/delta.py:Delta.to_flat_rows",
+            "deepdiff/delta.py:Delta.__repr__",
+            "deepdiff/delta.py:Delta._flatten_iterable_opcodes",
+            "deepdiff/delta.py:Delta._raise_or_log",
+            "deepdiff/delta.py:Delta.to_flat_dicts"
+          ],
+          [
+            "deepdiff/delta.py:Delta._from_flat_rows",
+            "deepdiff/delta.py:DeltaError",
+            "deepdiff/delta.py:DeltaNumpyOperatorOverrideError",
+            "deepdiff/delta.py:Delta.to_flat_rows",
+            "deepdiff/delta.py:Delta.__repr__",
+            "deepdiff/delta.py:Delta._flatten_iterable_opcodes",
+            "deepdiff/delta.py:Delta._raise_or_log",
+            "deepdiff/delta.py:Delta.to_flat_dicts"
+          ],
+          [
+            "deepdiff/delta.py:Delta._from_flat_rows",
+            "deepdiff/delta.py:DeltaError",
+            "deepdiff/delta.py:DeltaNumpyOperatorOverrideError",
+            "deepdiff/delta.py:Delta.to_flat_rows",
+            "deepdiff/delta.py:Delta.__repr__",
+            "deepdiff/delta.py:Delta._flatten_iterable_opcodes",
+            "deepdiff/delta.py:Delta._raise_or_log",
+            "deepdiff/delta.py:Delta.to_flat_dicts"
+          ],
+          [
+            "deepdiff/delta.py:Delta._from_flat_rows",
+            "deepdiff/delta.py:DeltaError",
+            "deepdiff/delta.py:DeltaNumpyOperatorOverrideError",
+            "deepdiff/delta.py:Delta.to_flat_rows",
+            "deepdiff/delta.py:Delta.__repr__",
+            "deepdiff/delta.py:Delta._flatten_iterable_opcodes",
+            "deepdiff/delta.py:Delta._raise_or_log",
+            "deepdiff/delta.py:Delta.to_flat_dicts"
+          ],
+          [
+            "deepdiff/delta.py:Delta._from_flat_rows",
+            "deepdiff/delta.py:DeltaError",
+            "deepdiff/delta.py:DeltaNumpyOperatorOverrideError",
+            "deepdiff/delta.py:Delta.to_flat_rows",
+            "deepdiff/delta.py:Delta.__repr__",
+            "deepdiff/delta.py:Delta._flatten_iterable_opcodes",
+            "deepdiff/delta.py:Delta._raise_or_log",
+            "deepdiff/delta.py:Delta.to_flat_dicts"
+          ],
+          [
+            "deepdiff/delta.py:Delta._from_flat_rows",
+            "deepdiff/delta.py:DeltaError",
+            "deepdiff/delta.py:DeltaNumpyOperatorOverrideError",
+            "deepdiff/delta.py:Delta.to_flat_rows",
+            "deepdiff/delta.py:Delta.__repr__",
+            "deepdiff/delta.py:Delta._flatten_iterable_opcodes",
+            "deepdiff/delta.py:Delta._raise_or_log",
+            "deepdiff/delta.py:Delta.to_flat_dicts"
+          ]
+        ],
+        "requested_actions": [
+          {
+            "name": "search",
+            "arguments": {
+              "text": "Delta",
+              "directory": "."
+            }
+          },
+          {
+            "name": "search",
+            "arguments": {
+              "text": "Delta",
+              "directory": "."
+            }
+          },
+          {
+            "name": "search",
+            "arguments": {
+              "text": "Delta",
+              "directory": "."
+            }
+          },
+          {
+            "name": "search",
+            "arguments": {
+              "text": "Delta",
+              "directory": "."
+            }
+          },
+          {
+            "name": "search",
+            "arguments": {
+              "text": "Delta",
+              "directory": "."
+            }
+          },
+          {
+            "name": "search",
+            "arguments": {
+              "text": "Delta",
+              "directory": "."
+            }
+          },
+          {
+            "name": "search",
+            "arguments": {
+              "text": "Delta",
+              "directory": "."
+            }
+          },
+          {
+            "name": "search",
+            "arguments": {
+              "text": "Delta",
+              "directory": "."
+            }
+          }
+        ]
+      },
+      "4000": {
+        "score": 2.0,
+        "inspections": 1,
+        "displayed_symbols": [
+          [
+            "deepdiff/delta.py:Delta._from_flat_rows",
+            "deepdiff/delta.py:DeltaError",
+            "deepdiff/delta.py:DeltaNumpyOperatorOverrideError",
+            "deepdiff/delta.py:Delta.to_flat_rows",
+            "deepdiff/delta.py:Delta.__repr__",
+            "deepdiff/delta.py:Delta._flatten_iterable_opcodes",
+            "deepdiff/delta.py:Delta._raise_or_log",
+            "deepdiff/delta.py:Delta.to_flat_dicts"
+          ],
+          []
+        ],
+        "requested_actions": [
+          {
+            "name": "search",
+            "arguments": {
+              "text": "Delta",
+              "directory": "."
+            }
+          },
+          {
+            "name": "search",
+            "arguments": {
+              "text": "DeepDiff",
+              "directory": "."
+            }
+          },
+          {
+            "name": "search",
+            "arguments": {
+              "text": "Delta",
+              "directory": "."
+            }
+          },
+          {
+            "name": "submit",
+            "arguments": {
+              "locations": [
+                {
+                  "file": "deepdiff/delta.py",
+                  "class_name": "Delta",
+                  "function_name": "_from_flat_rows"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}
